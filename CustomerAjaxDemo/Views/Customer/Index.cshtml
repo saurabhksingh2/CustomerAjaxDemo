@@ -1,0 +1,43 @@
+﻿@model IEnumerable<CustomerAjaxDemo.Models.Customer>
+
+@{
+    ViewBag.Title = "Customers";
+}
+
+<h2>Customer List</h2>
+
+<ul>
+    @foreach (var cust in Model)
+    {
+        <li>
+            <a href="#" class="load-details" data-id="@cust.ID">@cust.Name</a>
+        </li>
+    }
+</ul>
+
+<hr />
+<div id="customer-details">
+    <p>Select a customer to view details.</p>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(function () {
+            $('.load-details').click(function (e) {
+                e.preventDefault();
+
+                var id = $(this).data('id');
+                $('#customer-details').html('<p>Loading...</p>');
+
+                $.get('/Customer/Details', { id: id })
+                    .done(function (data) {
+                        $('#customer-details').html(data);
+                    })
+                    .fail(function () {
+                        alert('Error loading details.');
+                    });
+            });
+        });
+    </script>
+}
